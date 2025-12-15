@@ -1,0 +1,57 @@
+<div id="ContenedorPrincipal">
+
+    <div class="container">
+        <h1 class="titulo">Lista de usuarios</h1>
+
+        <div class="tabla-wrapper mat-elevation-z8">
+
+            @if(cargando){
+
+            <div class="loader-overlay">
+                <mat-progress-spinner diameter="50" mode="indeterminate">
+                </mat-progress-spinner>
+            </div>
+            }
+
+            <div class="tabla">
+                <table mat-table [dataSource]="dataSource" class="full-width-table">
+                    <ng-container matColumnDef="name">
+                        <th mat-header-cell *matHeaderCellDef> Nombre </th>
+                        <td mat-cell *matCellDef="let usuario">
+                            {{ usuario.name }}
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="email">
+                        <th mat-header-cell *matHeaderCellDef> Correo </th>
+                        <td mat-cell *matCellDef="let usuario">
+                            {{ usuario.email }}
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="city">
+                        <th mat-header-cell *matHeaderCellDef> Ciudad </th>
+                        <td mat-cell *matCellDef="let usuario">
+                            {{ usuario.address?.city }}
+                        </td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                    <tr mat-row *matRowDef="let row; 
+                        columns: displayedColumns
+                        trackBy: trackById"
+                        (click)="irADetalle(row.id)" class="fila-click">
+                        >
+                    </tr>
+                </table>
+            </div>
+
+            <mat-paginator [pageSize]="3" [pageSizeOptions]="[3, 10]" showFirstLastButtons>
+            </mat-paginator>
+
+        </div>
+
+    </div>
+
+
+</div>

@@ -1,0 +1,23 @@
+.detalle-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 70vh;
+  padding: 20px;
+  margin-top: 80px;
+}
+
+.detalle-card {
+  width: 100%;
+  max-width: 400px;
+  text-align: left;
+}
+
+mat-card-content p {
+  margin: 8px 0;
+}
+
+.acciones-card {
+  display: flex;
+  justify-content: flex-end;
+}

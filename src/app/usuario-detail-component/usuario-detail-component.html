@@ -1,0 +1,32 @@
+@if(usuario){
+<div class="detalle-wrapper">
+
+    <mat-card class="detalle-card mat-elevation-z4">
+        <mat-card-content>
+            <h4>Detalle de usuario</h4>
+            <p><strong>Nombre:</strong> {{ usuario.name }}</p>
+            <p><strong>Nombre de usuario:</strong> {{ usuario.username }}</p>
+            <p><strong>Correo:</strong> {{ usuario.email }}</p>
+            <p><strong>Teléfono:</strong> {{ usuario.phone }}</p>
+            <p><strong>Website:</strong> {{ usuario.website }}</p>
+            <hr>
+            <h4>Dirección</h4>
+            <p><strong>Nombre:</strong> {{ usuario.address.street }}, {{ usuario.address.suite }}</p>
+            <p><strong>Ciudad y código:</strong> {{ usuario.address.city }} - {{ usuario.address.zipcode }}</p>
+            <p><strong>Geo Info:</strong> Lat/Lng: {{ usuario.address.geo.lat }}, {{ usuario.address.geo.lng }}</p>
+            <hr>
+            <h4>Compañía</h4>
+            <p><strong>Nombre:</strong> {{ usuario.company.name }}</p>
+            <p><strong>Frase:</strong> {{ usuario.company.catchPhrase }}</p>
+            <p><strong>BS:</strong> {{ usuario.company.bs }}</p>
+        </mat-card-content>
+
+        <mat-card-actions class="acciones-card">
+            <button mat-raised-button color="primary" routerLink="/">
+                Volver
+            </button>
+        </mat-card-actions>
+    </mat-card>
+
+</div>
+}
